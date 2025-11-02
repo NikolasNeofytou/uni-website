@@ -6,6 +6,7 @@ import FeaturedNews from '@/components/home/FeaturedNews'
 import QuickAccess from '@/components/home/QuickAccess'
 import Stats from '@/components/home/Stats'
 import UpcomingEvents from '@/components/home/UpcomingEvents'
+import KeyboardShortcutsDemo from '@/components/ui/KeyboardShortcutsDemo'
 
 export default function Home() {
   return (
@@ -17,6 +18,13 @@ export default function Home() {
       
       {/* Quick Access Cards */}
       <QuickAccess />
+      
+      {/* Keyboard Shortcuts Demo */}
+      <section className="py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <KeyboardShortcutsDemo />
+        </div>
+      </section>
       
       {/* University Stats */}
       <Stats />

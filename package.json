@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "fresh": "powershell -ExecutionPolicy Bypass -File ./start-fresh-fixed.ps1",
+    "kill": "powershell -ExecutionPolicy Bypass -File ./kill-dev-fixed.ps1"
   },
   "dependencies": {
     "next": "14.0.0",

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import KeyboardShortcutsProvider from '@/components/providers/KeyboardShortcutsProvider'
 
 export const metadata: Metadata = {
   title: 'University Website - Excellence in Education',
@@ -21,7 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-sans antialiased">
-        {children}
+        <KeyboardShortcutsProvider>
+          {children}
+        </KeyboardShortcutsProvider>
       </body>
     </html>
   )
