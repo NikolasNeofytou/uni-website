@@ -1,0 +1,6 @@
+{
+  "/not-found": "app/not-found.js",
+  "/academics/page": "app/academics/page.js",
+  "/room-finder/room/[roomId]/page": "app/room-finder/room/[roomId]/page.js",
+  "/room-finder/page": "app/room-finder/page.js"
+}
