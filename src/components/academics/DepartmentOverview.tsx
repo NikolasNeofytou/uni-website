@@ -36,7 +36,7 @@ const DepartmentOverview = () => {
       courses: 41,
       students: 650,
       description: 'Life sciences programs with state-of-the-art research facilities.',
-      color: 'bg-orange-500',
+      color: 'bg-blue-600',
     },
     {
       name: 'Psychology',
@@ -185,3 +185,4 @@ const DepartmentOverview = () => {
 }
 
 export default DepartmentOverview
+

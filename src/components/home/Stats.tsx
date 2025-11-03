@@ -29,7 +29,7 @@ const Stats = () => {
       label: 'Research Projects',
       description: 'advancing knowledge annually',
       icon: Award,
-      color: 'text-orange-600'
+      color: 'text-blue-400'
     }
   ]
 

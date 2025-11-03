@@ -216,13 +216,13 @@ export default function CalendarDownloadPage() {
               </div>
             </div>
 
-            <div className="mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <div className="mt-8 p-4 bg-blue-950 border border-blue-800 rounded-lg">
               <div className="flex">
                 <div className="flex-shrink-0">
-                  <FileText className="h-5 w-5 text-yellow-600" />
+                  <FileText className="h-5 w-5 text-blue-400" />
                 </div>
                 <div className="ml-3">
-                  <p className="text-sm text-yellow-800">
+                  <p className="text-sm text-blue-200">
                     <strong>Note:</strong> Calendars are updated regularly. We recommend subscribing to the 
                     Google Calendar link for automatic updates, or periodically re-downloading the files.
                   </p>

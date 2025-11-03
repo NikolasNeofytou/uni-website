@@ -18,7 +18,7 @@ const EventFilters: React.FC<EventFiltersProps> = ({
     { id: 'cultural', name: 'Cultural', color: 'bg-purple-500' },
     { id: 'sports', name: 'Sports', color: 'bg-red-500' },
     { id: 'social', name: 'Social', color: 'bg-pink-500' },
-    { id: 'workshop', name: 'Workshops', color: 'bg-orange-500' },
+    { id: 'workshop', name: 'Workshops', color: 'bg-blue-600' },
     { id: 'ceremony', name: 'Ceremonies', color: 'bg-indigo-500' },
   ]
 
@@ -54,3 +54,4 @@ const EventFilters: React.FC<EventFiltersProps> = ({
 }
 
 export default EventFilters
+

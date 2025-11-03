@@ -1,9 +1,14 @@
 import { Metadata } from 'next';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
 import StudentDashboard from '@/components/student-portal/StudentDashboard';
 import ServiceCategories from '@/components/student-portal/ServiceCategories';
 import QuickActions from '@/components/student-portal/QuickActions';
 import RecentAnnouncements from '@/components/student-portal/RecentAnnouncements';
 import StudentPortalHero from '@/components/student-portal/StudentPortalHero';
+import ClassScheduleTracker from '@/components/student-portal/ClassScheduleTracker';
+import AssignmentDeadlineManager from '@/components/student-portal/AssignmentDeadlineManager';
+import CourseSelectionValidator from '@/components/student-portal/CourseSelectionValidator';
 
 export const metadata: Metadata = {
   title: 'Student Portal | University Name',
@@ -14,6 +19,7 @@ export const metadata: Metadata = {
 export default function StudentPortalPage() {
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navbar />
       {/* Hero Section */}
       <StudentPortalHero />
 
@@ -21,6 +27,15 @@ export default function StudentPortalPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Welcome Message & Quick Stats */}
         <StudentDashboard />
+
+        {/* Class Schedule Tracker - Most Important Daily Tool */}
+        <ClassScheduleTracker />
+
+        {/* Assignment Deadline Manager - Critical for Academic Success */}
+        <AssignmentDeadlineManager />
+
+        {/* Course Selection & Flow Planning - Essential Academic Guidance */}
+        <CourseSelectionValidator />
 
         {/* Quick Actions for High-Priority Services */}
         <QuickActions />
@@ -101,6 +116,8 @@ export default function StudentPortalPage() {
           </div>
         </div>
       </section>
+      
+      <Footer />
     </div>
   );
 }

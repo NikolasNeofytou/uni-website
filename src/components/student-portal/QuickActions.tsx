@@ -76,7 +76,7 @@ export default function QuickActions() {
                     </span>
                   )}
                   {service.status === 'maintenance' && (
-                    <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded-full flex items-center">
+                    <span className="px-2 py-1 bg-blue-950 text-blue-200 text-xs font-medium rounded-full flex items-center">
                       <Clock className="h-3 w-3 mr-1" />
                       Maintenance
                     </span>

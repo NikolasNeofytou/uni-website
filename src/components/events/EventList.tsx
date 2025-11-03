@@ -149,7 +149,7 @@ const EventList: React.FC<EventListProps> = ({
       cultural: 'bg-purple-500',
       sports: 'bg-red-500',
       social: 'bg-pink-500',
-      workshop: 'bg-orange-500',
+      workshop: 'bg-blue-600',
       ceremony: 'bg-indigo-500',
     }
     return colors[category as keyof typeof colors] || 'bg-gray-500'
@@ -309,3 +309,4 @@ const EventList: React.FC<EventListProps> = ({
 }
 
 export default EventList
+

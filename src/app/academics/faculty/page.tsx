@@ -221,7 +221,7 @@ export default function FacultyPage() {
       'engineering': 'bg-green-500',
       'business': 'bg-purple-500',
       'mathematics': 'bg-red-500',
-      'biology': 'bg-orange-500',
+      'biology': 'bg-blue-600',
       'psychology': 'bg-pink-500',
       'physics': 'bg-indigo-500'
     }
@@ -346,7 +346,7 @@ export default function FacultyPage() {
                         {/* Rating and Stats */}
                         <div className="flex justify-center items-center space-x-4 text-sm text-gray-600 mb-4">
                           <div className="flex items-center">
-                            <Star className="h-4 w-4 text-yellow-400 mr-1" />
+                            <Star className="h-4 w-4 text-blue-400 mr-1" />
                             <span>{faculty.rating}</span>
                           </div>
                           <div className="flex items-center">
@@ -451,7 +451,7 @@ export default function FacultyPage() {
 
                               <div className="text-right flex-shrink-0 ml-6">
                                 <div className="flex items-center mb-2">
-                                  <Star className="h-4 w-4 text-yellow-400 mr-1" />
+                                  <Star className="h-4 w-4 text-blue-400 mr-1" />
                                   <span className="font-medium text-gray-900">{faculty.rating}</span>
                                   <span className="text-gray-500 ml-1">({faculty.totalReviews})</span>
                                 </div>
@@ -483,3 +483,4 @@ export default function FacultyPage() {
     </main>
   )
 }
+

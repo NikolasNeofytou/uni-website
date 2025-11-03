@@ -39,10 +39,10 @@ const colorMap = {
     trend: 'text-blue-600'
   },
   yellow: {
-    bg: 'bg-yellow-50',
-    text: 'text-yellow-700',
-    icon: 'text-yellow-600',
-    trend: 'text-yellow-600'
+    bg: 'bg-blue-950',
+    text: 'text-blue-200',
+    icon: 'text-blue-400',
+    trend: 'text-blue-400'
   },
   red: {
     bg: 'bg-red-50',
@@ -168,3 +168,4 @@ export default function StudentDashboard() {
     </section>
   );
 }
+

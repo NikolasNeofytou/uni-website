@@ -35,8 +35,8 @@ const QuickAccess = () => {
       description: 'Access all student services in one convenient location',
       icon: Users,
       href: '/student-hub',
-      color: 'bg-orange-500',
-      hoverColor: 'hover:bg-orange-600'
+      color: 'bg-blue-600',
+      hoverColor: 'hover:bg-blue-700'
     },
     {
       title: 'Campus Facilities',
@@ -130,3 +130,4 @@ const QuickAccess = () => {
 }
 
 export default QuickAccess
+

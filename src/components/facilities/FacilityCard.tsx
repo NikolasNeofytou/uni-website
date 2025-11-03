@@ -60,7 +60,7 @@ export default function FacilityCard({ facility, viewMode = 'grid' }: FacilityCa
           <div className="md:w-2/3 p-6">
             <div className="flex justify-between items-start mb-3">
               <h3 className="text-xl font-semibold text-gray-900">{facility.name}</h3>
-              <div className="flex items-center text-yellow-500">
+              <div className="flex items-center text-blue-400">
                 <Star className="h-5 w-5 fill-current" />
                 <span className="ml-1 text-sm text-gray-600">4.8</span>
               </div>
@@ -153,7 +153,7 @@ export default function FacilityCard({ facility, viewMode = 'grid' }: FacilityCa
         )}
         <div className="absolute bottom-4 right-4">
           <div className="flex items-center bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-            <Star className="h-4 w-4 text-yellow-500 fill-current" />
+            <Star className="h-4 w-4 text-blue-400 fill-current" />
             <span className="ml-1 text-sm text-gray-700">4.8</span>
           </div>
         </div>

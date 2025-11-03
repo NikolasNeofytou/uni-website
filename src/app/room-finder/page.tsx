@@ -1,17 +1,14 @@
 import Navbar from '@/components/layout/Navbar'
-import RoomFinderHero from '@/components/room-finder/RoomFinderHero'
-import PopularDestinations from '@/components/room-finder/PopularDestinations'
-import BuildingDirectory from '@/components/room-finder/BuildingDirectory'
-import RoomSearch from '@/components/room-finder/RoomSearch'
+import Footer from '@/components/layout/Footer'
+import EnhancedRoomFinder from '@/components/room-finder/EnhancedRoomFinder'
 
 export default function RoomFinderPage() {
   return (
     <main className="min-h-screen bg-gray-50">
       <Navbar />
-      <RoomFinderHero />
-      <RoomSearch />
-      <PopularDestinations />
-      <BuildingDirectory />
+      <div className="pt-16"> {/* Account for navbar height */}
+        <EnhancedRoomFinder />
+      </div>
     </main>
   )
 }

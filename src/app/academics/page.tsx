@@ -12,7 +12,7 @@ import { BookOpen, Search, Filter, GraduationCap, User, Star, ChevronRight } fro
 
 export default function AcademicsPage() {
   const [searchQuery, setSearchQuery] = useState<string>('')
-  const [selectedDepartment, setSelectedDepartment] = useState<string>('all')
+  const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [selectedLevel, setSelectedLevel] = useState<string>('all')
   const [selectedCredits, setSelectedCredits] = useState<string>('all')
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
@@ -22,16 +22,16 @@ export default function AcademicsPage() {
       <Navbar />
       
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-700 text-white py-16">
+      <section className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <GraduationCap className="h-16 w-16 mx-auto mb-4 text-accent-400" />
+            <GraduationCap className="h-16 w-16 mx-auto mb-4 text-emerald-400" />
             <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-              Academic Programs
+              ECE Academic Programs
             </h1>
-            <p className="text-xl text-primary-100 max-w-2xl mx-auto">
-              Explore our comprehensive course catalog featuring over 200 programs 
-              across multiple departments and disciplines.
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto">
+              Explore our comprehensive Electrical and Computer Engineering curriculum 
+              with real courses from undergraduate to graduate level.
             </p>
           </div>
         </div>
@@ -51,10 +51,10 @@ export default function AcademicsPage() {
 
       {/* Filters */}
       <CourseFilters
-        selectedDepartment={selectedDepartment}
+        selectedCategory={selectedCategory}
         selectedLevel={selectedLevel}
         selectedCredits={selectedCredits}
-        onDepartmentChange={setSelectedDepartment}
+        onCategoryChange={setSelectedCategory}
         onLevelChange={setSelectedLevel}
         onCreditsChange={setSelectedCredits}
       />
@@ -67,7 +67,7 @@ export default function AcademicsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CourseGrid
             searchQuery={searchQuery}
-            selectedDepartment={selectedDepartment}
+            selectedCategory={selectedCategory}
             selectedLevel={selectedLevel}
             selectedCredits={selectedCredits}
             viewMode={viewMode}
@@ -143,7 +143,7 @@ export default function AcademicsPage() {
                 <p className="text-sm text-gray-700 mb-3">{faculty.specialization}</p>
                 <div className="flex justify-center items-center space-x-3 text-sm text-gray-600">
                   <div className="flex items-center">
-                    <Star className="h-4 w-4 text-yellow-400 mr-1" />
+                    <Star className="h-4 w-4 text-blue-400 mr-1" />
                     <span>{faculty.rating}</span>
                   </div>
                   <div className="flex items-center">

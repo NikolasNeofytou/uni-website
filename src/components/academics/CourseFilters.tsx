@@ -2,125 +2,169 @@
 
 import React from 'react'
 import { Filter } from 'lucide-react'
+import { eceCoursesDatabase } from '@/data/courses'
 
 interface CourseFiltersProps {
-  selectedDepartment: string
+  selectedCategory: string
   selectedLevel: string
   selectedCredits: string
-  onDepartmentChange: (department: string) => void
+  onCategoryChange: (category: string) => void
   onLevelChange: (level: string) => void
   onCreditsChange: (credits: string) => void
 }
 
 const CourseFilters: React.FC<CourseFiltersProps> = ({
-  selectedDepartment,
+  selectedCategory,
   selectedLevel,
   selectedCredits,
-  onDepartmentChange,
+  onCategoryChange,
   onLevelChange,
   onCreditsChange,
 }) => {
-  const departments = [
-    { value: 'all', label: 'All Departments' },
-    { value: 'computer-science', label: 'Computer Science' },
-    { value: 'engineering', label: 'Engineering' },
-    { value: 'business', label: 'Business' },
-    { value: 'mathematics', label: 'Mathematics' },
-    { value: 'physics', label: 'Physics' },
-    { value: 'chemistry', label: 'Chemistry' },
-    { value: 'biology', label: 'Biology' },
-    { value: 'psychology', label: 'Psychology' },
-    { value: 'english', label: 'English Literature' },
-    { value: 'history', label: 'History' },
-    { value: 'economics', label: 'Economics' },
-    { value: 'art', label: 'Fine Arts' },
+  // Extract unique categories from the course database
+  const courseCategories = Array.from(
+    new Set(eceCoursesDatabase.map(course => course.category))
+  ).sort()
+
+  const categories = [
+    { value: 'all', label: 'All Categories' },
+    ...courseCategories.map(category => ({ value: category, label: category }))
   ]
 
   const levels = [
     { value: 'all', label: 'All Levels' },
-    { value: 'undergraduate', label: 'Undergraduate' },
-    { value: 'graduate', label: 'Graduate' },
-    { value: 'doctoral', label: 'Doctoral' },
+    { value: 'Undergraduate', label: 'Undergraduate' },
+    { value: 'Graduate', label: 'Graduate' }
   ]
 
-  const credits = [
-    { value: 'all', label: 'All Credits' },
-    { value: '1-2', label: '1-2 Credits' },
-    { value: '3-4', label: '3-4 Credits' },
-    { value: '5-6', label: '5-6 Credits' },
-    { value: '6+', label: '6+ Credits' },
+  const creditOptions = [
+    { value: 'all', label: 'Any Credits' },
+    { value: '3', label: '3 Credits' },
+    { value: '4', label: '4 Credits' }
   ]
+
+  const handleClearFilters = () => {
+    onCategoryChange('all')
+    onLevelChange('all')
+    onCreditsChange('all')
+  }
 
   return (
-    <section className="py-6 bg-white border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-6">
-          <div className="flex items-center space-x-2">
-            <Filter className="h-5 w-5 text-gray-600" />
-            <span className="text-sm font-medium text-gray-700">Filters:</span>
-          </div>
+    <div className="bg-white rounded-lg border border-gray-200 p-6 mb-8">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center space-x-2">
+          <Filter className="h-5 w-5 text-gray-600" />
+          <h3 className="text-lg font-semibold text-gray-900">Filter Courses</h3>
+        </div>
+        <button
+          onClick={handleClearFilters}
+          className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+        >
+          Clear All
+        </button>
+      </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 flex-1">
-            {/* Department Filter */}
-            <div className="flex-1 min-w-0">
-              <select
-                value={selectedDepartment}
-                onChange={(e) => onDepartmentChange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
-              >
-                {departments.map((dept) => (
-                  <option key={dept.value} value={dept.value}>
-                    {dept.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Category Filter */}
+        <div>
+          <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-2">
+            Category
+          </label>
+          <select
+            id="category"
+            value={selectedCategory}
+            onChange={(e) => onCategoryChange(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            {categories.map((category) => (
+              <option key={category.value} value={category.value}>
+                {category.label}
+              </option>
+            ))}
+          </select>
+        </div>
 
-            {/* Level Filter */}
-            <div className="flex-1 min-w-0">
-              <select
-                value={selectedLevel}
-                onChange={(e) => onLevelChange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
-              >
-                {levels.map((level) => (
-                  <option key={level.value} value={level.value}>
-                    {level.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+        {/* Level Filter */}
+        <div>
+          <label htmlFor="level" className="block text-sm font-medium text-gray-700 mb-2">
+            Level
+          </label>
+          <select
+            id="level"
+            value={selectedLevel}
+            onChange={(e) => onLevelChange(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            {levels.map((level) => (
+              <option key={level.value} value={level.value}>
+                {level.label}
+              </option>
+            ))}
+          </select>
+        </div>
 
-            {/* Credits Filter */}
-            <div className="flex-1 min-w-0">
-              <select
-                value={selectedCredits}
-                onChange={(e) => onCreditsChange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
-              >
-                {credits.map((credit) => (
-                  <option key={credit.value} value={credit.value}>
-                    {credit.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Clear Filters */}
-            <button
-              onClick={() => {
-                onDepartmentChange('all')
-                onLevelChange('all')
-                onCreditsChange('all')
-              }}
-              className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
-            >
-              Clear All
-            </button>
-          </div>
+        {/* Credits Filter */}
+        <div>
+          <label htmlFor="credits" className="block text-sm font-medium text-gray-700 mb-2">
+            Credits
+          </label>
+          <select
+            id="credits"
+            value={selectedCredits}
+            onChange={(e) => onCreditsChange(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            {creditOptions.map((credit) => (
+              <option key={credit.value} value={credit.value}>
+                {credit.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
-    </section>
+
+      {/* Active Filters */}
+      {(selectedCategory !== 'all' || selectedLevel !== 'all' || selectedCredits !== 'all') && (
+        <div className="mt-4 pt-4 border-t border-gray-200">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-gray-600">Active filters:</span>
+            {selectedCategory !== 'all' && (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                {selectedCategory}
+                <button
+                  onClick={() => onCategoryChange('all')}
+                  className="ml-1.5 inline-flex h-3 w-3 items-center justify-center rounded-full text-blue-400 hover:bg-blue-200 hover:text-blue-600"
+                >
+                  ×
+                </button>
+              </span>
+            )}
+            {selectedLevel !== 'all' && (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                {selectedLevel}
+                <button
+                  onClick={() => onLevelChange('all')}
+                  className="ml-1.5 inline-flex h-3 w-3 items-center justify-center rounded-full text-green-400 hover:bg-green-200 hover:text-green-600"
+                >
+                  ×
+                </button>
+              </span>
+            )}
+            {selectedCredits !== 'all' && (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                {selectedCredits} Credits
+                <button
+                  onClick={() => onCreditsChange('all')}
+                  className="ml-1.5 inline-flex h-3 w-3 items-center justify-center rounded-full text-purple-400 hover:bg-purple-200 hover:text-purple-600"
+                >
+                  ×
+                </button>
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 

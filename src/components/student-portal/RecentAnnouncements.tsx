@@ -24,10 +24,10 @@ const typeConfig = {
   },
   warning: {
     icon: AlertTriangle,
-    bgColor: 'bg-yellow-50',
-    textColor: 'text-yellow-700',
-    iconColor: 'text-yellow-600',
-    borderColor: 'border-yellow-200'
+    bgColor: 'bg-blue-950',
+    textColor: 'text-blue-200',
+    iconColor: 'text-blue-400',
+    borderColor: 'border-blue-800'
   },
   success: {
     icon: CheckCircle,

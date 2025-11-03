@@ -127,7 +127,7 @@ export default function BuildingDirectory() {
                             className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${
                               entrance.type === 'main' ? 'bg-green-500' :
                               entrance.type === 'accessible' ? 'bg-blue-500' :
-                              entrance.type === 'secondary' ? 'bg-yellow-500' : 'bg-red-500'
+                              entrance.type === 'secondary' ? 'bg-blue-9500' : 'bg-red-500'
                             }`} 
                             aria-label={`${entrance.type} entrance`}
                           />
@@ -248,3 +248,4 @@ export default function BuildingDirectory() {
     </section>
   )
 }
+

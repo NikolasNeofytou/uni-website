@@ -42,7 +42,7 @@ const UpcomingEvents = () => {
       location: 'Business School',
       description: 'Network with successful alumni and learn about career pathways.',
       category: 'Networking',
-      color: 'bg-orange-500'
+      color: 'bg-blue-600'
     },
     {
       id: 5,
@@ -130,7 +130,7 @@ const UpcomingEvents = () => {
                         </span>
                       )}
                       {isUpcoming(event.date) && !isToday(event.date) && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-950 text-blue-200">
                           Soon
                         </span>
                       )}
@@ -190,3 +190,4 @@ const UpcomingEvents = () => {
 }
 
 export default UpcomingEvents
+

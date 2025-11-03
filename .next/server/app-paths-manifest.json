@@ -1,7 +1,8 @@
 {
   "/not-found": "app/not-found.js",
   "/page": "app/page.js",
-  "/academics/page": "app/academics/page.js",
-  "/events/page": "app/events/page.js",
-  "/student-portal/page": "app/student-portal/page.js"
+  "/student-portal/page": "app/student-portal/page.js",
+  "/room-finder/page": "app/room-finder/page.js",
+  "/room-finder/room/[roomId]/page": "app/room-finder/room/[roomId]/page.js",
+  "/facilities/page": "app/facilities/page.js"
 }

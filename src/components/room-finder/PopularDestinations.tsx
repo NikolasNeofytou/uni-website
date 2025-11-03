@@ -23,9 +23,9 @@ export default function PopularDestinations() {
       label: 'Laboratories',
       description: 'Hands-on learning spaces',
       abbreviation: 'LAB',
-      bgColor: 'bg-orange-100',
-      hoverBgColor: 'group-hover:bg-orange-200',
-      iconColor: 'bg-orange-600'
+      bgColor: 'bg-blue-950',
+      hoverBgColor: 'group-hover:bg-blue-900',
+      iconColor: 'bg-blue-600'
     },
     {
       type: 'office',
@@ -199,3 +199,4 @@ export default function PopularDestinations() {
     </section>
   )
 }
+
